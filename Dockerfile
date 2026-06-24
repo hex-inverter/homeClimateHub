@@ -9,9 +9,10 @@ RUN echo "deb [trusted=yes] https://dl.espressif.com/dl/eim/apt/ stable main" | 
     apt-get update && \
     apt-get install -y eim-cli
 
-RUN eim install && echo "EIM installed"
+RUN eim install && echo "EIM installed" && echo "This is hanging because docker is committing huge ESP-IDF layer. Just wait..."
 
 SHELL ["/bin/bash", "-c"]
+
 
 WORKDIR /project
 
